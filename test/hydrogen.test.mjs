@@ -67,14 +67,14 @@ test('the level table runs from one up and the gaps close as n rises', () => {
 });
 
 test('the levels and the jumps are refused when they make no sense', () => {
-  assert.throws(() => h.level(0), /1 or higher/);
-  assert.throws(() => h.level(-2), /1 or higher/);
-  assert.throws(() => h.level(2.5), /whole number/);
-  assert.throws(() => h.level(25), /too close together/);
-  assert.throws(() => h.level('abc'), /must be a number/);
-  assert.throws(() => h.transition(2, 2), /higher level to a lower one/);
-  assert.throws(() => h.transition(1, 3), /higher level to a lower one/);
-  assert.throws(() => h.seriesLines(2, 0), /at least one line/);
+  assert.throws(() => h.level(0), /1 أو أكبر/);
+  assert.throws(() => h.level(-2), /1 أو أكبر/);
+  assert.throws(() => h.level(2.5), /عدد صحيح/);
+  assert.throws(() => h.level(25), /قريبة من بعضها/);
+  assert.throws(() => h.level('abc'), /لازم يكون رقم/);
+  assert.throws(() => h.transition(2, 2), /من مستوى أعلى لمستوى أقل/);
+  assert.throws(() => h.transition(1, 3), /من مستوى أعلى لمستوى أقل/);
+  assert.throws(() => h.seriesLines(2, 0), /خط واحد على الأقل/);
 });
 
 test('the bands are named from the wavelength', () => {
