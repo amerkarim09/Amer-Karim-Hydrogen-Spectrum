@@ -1,0 +1,10 @@
+{
+  "name": "amer-karim-hydrogen-spectrum",
+  "version": "1.0.0",
+  "description": "The energy levels of hydrogen, the photon each jump between them gives off, and the series those jumps belong to - an Arabic physics study tool by Amer Karim",
+  "main": "lib.js",
+  "scripts": { "test": "node --test" },
+  "keywords": ["physics", "hydrogen", "spectrum", "energy levels", "balmer", "arabic", "thanawiya"],
+  "author": "Amer Karim",
+  "license": "MIT"
+}
