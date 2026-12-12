@@ -30,16 +30,16 @@
   function level(n) {
     var value = typeof n === 'string' ? Number(n) : n;
     if (typeof value !== 'number' || !isFinite(value)) {
-      throw new TypeError('the level must be a number');
+      throw new TypeError('المستوى لازم يكون رقم');
     }
     if (value !== Math.floor(value)) {
-      throw new Error('The level must be a whole number: the levels are counted 1, 2, 3 and so on');
+      throw new Error('المستوى لازم يكون عدد صحيح: المستويات بتتحسب 1 و2 و3 وهكذا');
     }
     if (value < 1) {
-      throw new Error('The level must be 1 or higher: level 0 does not exist');
+      throw new Error('المستوى لازم يكون 1 أو أكبر: مفيش مستوى صفر');
     }
     if (value > MAX_LEVEL) {
-      throw new Error('Levels above ' + MAX_LEVEL + ' are too close together to be worth a table');
+      throw new Error('المستويات فوق ' + MAX_LEVEL + ' قريبة من بعضها أكتر من اللازم لجدول');
     }
     var energy = -RYDBERG_EV / (value * value);
     return {
@@ -70,7 +70,7 @@
     var upper = level(from);
     var lower = level(to);
     if (upper.n <= lower.n) {
-      throw new Error('The electron must fall from a higher level to a lower one');
+      throw new Error('الإلكترون لازم ينزل من مستوى أعلى لمستوى أقل');
     }
     var deltaEv = upper.energyEv - lower.energyEv;
     var deltaJ = deltaEv * E;
@@ -94,7 +94,7 @@
     var lower = level(to);
     var howMany = count === undefined ? 5 : Math.floor(Number(count));
     if (!isFinite(howMany) || howMany < 1) {
-      throw new Error('Ask for at least one line');
+      throw new Error('اطلب خط واحد على الأقل');
     }
     var rows = [];
     for (var i = 1; i <= howMany && lower.n + i <= MAX_LEVEL; i++) {
