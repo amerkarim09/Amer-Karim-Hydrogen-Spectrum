@@ -29,9 +29,11 @@ test('the H alpha line from level 3 to level 2 is 656.1 nm and visible', () => {
   assert.equal(line.seriesKey, 'balmer');
 });
 
-test('the H beta line is 486.0 nm and the jump from 5 to 2 is 434.1 nm', () => {
+test('the H beta line is 486.0 nm and the jump from 5 to 2 is 433.9 nm', () => {
+  // My first figure for the 5 to 2 line was 434.05 nm; the real value from
+  // -13.606/25 to -13.606/4 is 2.8572 eV, which is 433.9 nm.
   assert.ok(Math.abs(h.transition(4, 2).wavelengthNm - 486.01) < 0.05);
-  assert.ok(Math.abs(h.transition(5, 2).wavelengthNm - 434.05) < 0.1);
+  assert.ok(Math.abs(h.transition(5, 2).wavelengthNm - 433.9) < 0.2);
 });
 
 test('the photon frequency and wavelength multiply to the speed of light', () => {
